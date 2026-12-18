@@ -1,0 +1,91 @@
+<!-- Easter egg: Konami kodu ya da logoya 5 tık -->
+<div class="robot" data-robot hidden aria-live="polite">
+  <svg viewBox="0 0 120 140" class="robot__svg" aria-hidden="true">
+    <line x1="60" y1="8" x2="60" y2="24" class="robot__line"></line>
+    <circle cx="60" cy="8" r="6" class="robot__accent"></circle>
+    <rect x="25" y="24" width="70" height="52" rx="16" class="robot__body"></rect>
+    <circle cx="45" cy="50" r="8" class="robot__eye"></circle>
+    <circle cx="75" cy="50" r="8" class="robot__eye"></circle>
+    <rect x="35" y="82" width="50" height="40" rx="10" class="robot__body"></rect>
+    <rect x="8" y="86" width="20" height="10" rx="5" class="robot__arm robot__arm--left"></rect>
+    <rect x="92" y="86" width="20" height="10" rx="5" class="robot__arm robot__arm--right"></rect>
+  </svg>
+  <p class="robot__text">Bip bop! Beni buldun.</p>
+</div>
+
+<style lang="scss">
+  .robot {
+    position: fixed;
+    right: var(--gutter);
+    bottom: var(--gutter);
+    z-index: 260;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .robot__svg {
+    width: 7rem;
+    animation: robot-dance 0.5s ease-in-out infinite alternate;
+  }
+
+  .robot__body {
+    fill: #f5f5f5;
+  }
+
+  .robot__eye,
+  .robot__accent {
+    fill: #e10600;
+  }
+
+  .robot__line {
+    stroke: #f5f5f5;
+    stroke-width: 4;
+  }
+
+  .robot__arm {
+    fill: #e10600;
+    transform-box: fill-box;
+    animation: robot-arm 0.25s ease-in-out infinite alternate;
+  }
+
+  .robot__arm--left {
+    transform-origin: right center;
+  }
+
+  .robot__arm--right {
+    transform-origin: left center;
+    animation-delay: 0.25s;
+  }
+
+  .robot__text {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: #f5f5f5;
+    color: #0a0a0a;
+    font-size: var(--fs-small);
+  }
+
+  @keyframes robot-dance {
+    from {
+      transform: rotate(-8deg) translateY(0);
+    }
+    to {
+      transform: rotate(8deg) translateY(-12px);
+    }
+  }
+
+  @keyframes robot-arm {
+    from {
+      transform: rotate(-30deg);
+    }
+    to {
+      transform: rotate(30deg);
+    }
+  }
+</style>

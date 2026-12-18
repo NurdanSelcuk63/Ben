@@ -1,0 +1,102 @@
+---
+import { navigation } from '@/data/navigation';
+import { profile } from '@/data/profile';
+---
+
+<header class="header">
+  <a
+    href="#top"
+    class="header__logo"
+    data-logo
+    aria-label={`${profile.firstName} ${profile.lastName} – başa dön`}
+  >
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M14 46V18h5l14 19V18h5v28h-5L19 27v19z" fill="currentColor"></path>
+      <circle cx="48" cy="42" r="5" class="header__logo-dot"></circle>
+    </svg>
+  </a>
+
+  <nav class="header__nav" aria-label="Ana menü">
+    <ul class="header__list">
+      {navigation.map((item) => (
+        <li>
+          <a class="header__link" href={item.href}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <a class="header__cv" href={profile.cvUrl} download data-magnetic>
+    CV İndir <span aria-hidden="true">↓</span>
+  </a>
+</header>
+
+<style lang="scss">
+  @use '../../styles/tokens' as *;
+
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--header-h);
+    padding-inline: var(--gutter);
+    color: var(--fg);
+    transition: color 0.7s var(--ease-out);
+  }
+
+  .header__logo svg {
+    width: 2.6rem;
+  }
+
+  .header__logo-dot {
+    fill: currentColor;
+  }
+
+  .header__nav {
+    display: none;
+
+    @include md-up {
+      display: block;
+    }
+  }
+
+  .header__list {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .header__link {
+    position: relative;
+    font-size: 0.95rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -0.2rem;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  .header__cv {
+    padding: 0.55rem 1.1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+</style>

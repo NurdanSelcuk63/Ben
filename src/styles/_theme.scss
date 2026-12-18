@@ -1,0 +1,31 @@
+@use 'sass:map';
+@use 'tokens' as *;
+
+:root {
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+
+  --header-h: 4.5rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 1.25rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --fs-hero: clamp(3.5rem, 13vw, 12.5rem);
+  --fs-h2: clamp(2.5rem, 7vw, 6rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.6rem);
+  --fs-lead: clamp(1.4rem, 3vw, 2.6rem);
+  --fs-small: 0.85rem;
+}
+
+// Varsayılan tema
+:root {
+  @include theme-vars(map.get($themes, 'dark'));
+}
+
+// JS yokken her bölüm kendi temasını taşır; JS varsa body üzerinden yumuşak geçiş yapılır.
+@each $name, $map in $themes {
+  html:not(.theme-js) [data-theme='#{$name}'],
+  body[data-theme='#{$name}'] {
+    @include theme-vars($map);
+  }
+}

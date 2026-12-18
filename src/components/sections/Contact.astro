@@ -1,0 +1,130 @@
+---
+import { profile } from '@/data/profile';
+import Button from '@/components/ui/Button.astro';
+
+const phoneHref = profile.phone.replace(/[^\d+]/g, '');
+---
+
+<section class="contact section" id="iletisim" data-theme="dark" aria-labelledby="contact-title">
+  <div class="container">
+    <p class="eyebrow">07 · İletişim</p>
+    <div class="contact__stage">
+      <h2 class="contact__title" id="contact-title" data-anim="repel">
+        Birlikte üretelim.
+      </h2>
+    </div>
+
+    <div class="contact__grid">
+      <button class="contact__email" type="button" data-copy={profile.email} data-magnetic>
+        <span class="contact__email-text">{profile.email}</span>
+        <span class="contact__email-done" aria-live="polite">
+          Kopyalandı ✓
+        </span>
+      </button>
+
+      <ul class="contact__links">
+        {profile.phone && (
+          <li>
+            <a href={`tel:${phoneHref}`}>{profile.phone}</a>
+          </li>
+        )}
+        <li>
+          <a href={`mailto:${profile.email}`}>E-posta gönder ↗</a>
+        </li>
+        {profile.socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label} ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="contact__cv">
+        <p>{profile.location} · Referanslar talep üzerine paylaşılır.</p>
+        <Button href={profile.cvUrl} download>
+          CV İndir (PDF)
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../../styles/tokens' as *;
+
+  .contact__stage {
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+
+  .contact__title {
+    font-size: clamp(3.5rem, 12vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+
+    :global(div) {
+      will-change: transform;
+    }
+  }
+
+  .contact__grid {
+    display: grid;
+    gap: 2.5rem;
+
+    @include lg-up {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .contact__email {
+    position: relative;
+    justify-self: start;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--accent);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.5vw, 2.2rem);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .contact__email-text,
+  .contact__email-done {
+    display: block;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .contact__email-done {
+    position: absolute;
+    inset: 0;
+    color: var(--accent);
+    transform: translateY(110%);
+  }
+
+  .contact__email:global(.is-copied) {
+    .contact__email-text {
+      transform: translateY(-110%);
+    }
+
+    .contact__email-done {
+      transform: none;
+    }
+  }
+
+  .contact__links {
+    display: grid;
+    gap: 0.5rem;
+
+    a:hover {
+      color: var(--accent);
+    }
+  }
+
+  .contact__cv {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    color: var(--muted);
+  }
+</style>

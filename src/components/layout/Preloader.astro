@@ -1,0 +1,60 @@
+---
+/** Açılış logosu. Değiştirmek için yalnızca bu dosya yolunu ve boyutları güncelle. */
+const logo = { src: '/images/intro-logo.webp', width: 1400, height: 700 };
+---
+
+<div class="preloader" data-preloader aria-hidden="true">
+  <img
+    class="preloader__logo"
+    data-preloader-logo
+    src={logo.src}
+    width={logo.width}
+    height={logo.height}
+    alt=""
+    fetchpriority="high"
+    decoding="async"
+  />
+  <span class="preloader__count" data-preloader-count>
+    000
+  </span>
+</div>
+
+<style lang="scss">
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    place-items: center;
+    background: #000;
+    color: #f5f5f5;
+  }
+
+  // Yalnızca JS + hareket açıkken görünür; JS çökerse 3 sn sonra kendiliğinden kalkar.
+  :global(html.js:not(.reduced)) .preloader {
+    display: grid;
+    animation: preloader-failsafe 0s 3s forwards;
+  }
+
+  @keyframes preloader-failsafe {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  .preloader__logo {
+    width: min(86vw, 62rem);
+    height: auto;
+  }
+
+  .preloader__count {
+    position: absolute;
+    right: var(--gutter);
+    bottom: var(--gutter);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 8rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: rgba(245, 245, 245, 0.85);
+  }
+</style>

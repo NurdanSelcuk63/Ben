@@ -1,0 +1,245 @@
+---
+import { projects } from '@/data/projects';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+---
+
+<section class="projects section" id="projeler" data-theme="dark" aria-labelledby="projects-title">
+  <div class="container">
+    <SectionTitle index="05" text="Projeler" id="projects-title" />
+
+    <ul class="projects__list" data-projects>
+      {projects.map((project, i) => (
+        <li
+          class="project"
+          data-project
+          style={`--c1:${project.palette[0]};--c2:${project.palette[1]}`}
+        >
+          <div class="project__card">
+            <div class="project__visual" aria-hidden="true" data-anim="skew">
+              {project.image ? (
+                <img src={project.image} alt="" loading="lazy" />
+              ) : (
+                <span class="project__glyph">{project.title.slice(0, 2)}</span>
+              )}
+            </div>
+            <div class="project__meta">
+              <span class="eyebrow">
+                {String(i + 1).padStart(2, '0')} · {project.year}
+              </span>
+              <h3 class="project__title">{project.title}</h3>
+              <p class="project__role">{project.role}</p>
+            </div>
+            <button
+              class="project__toggle"
+              type="button"
+              data-project-toggle
+              data-cursor
+              data-cursor-label="Gör"
+              aria-expanded="false"
+            >
+              <span class="visually-hidden">{project.title} detayını aç</span>
+            </button>
+            <div class="project__detail">
+              <p>{project.summary}</p>
+              <ul class="project__tags">
+                {project.tags.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+              <div class="project__actions">
+                {project.url && (
+                  <a
+                    class="project__link"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Siteyi aç ↗
+                  </a>
+                )}
+                <button class="project__close" type="button" data-project-close>
+                  Kapat ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="projects__backdrop" data-projects-backdrop></div>
+</section>
+
+<style lang="scss">
+  @use '../../styles/tokens' as *;
+
+  .projects__list {
+    display: grid;
+    gap: 1.5rem;
+
+    @include md-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include lg-up {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .project__card {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .project__visual {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--radius) - 0.5rem);
+    background:
+      radial-gradient(circle at 20% 20%, var(--c1), transparent 60%),
+      radial-gradient(circle at 80% 80%, var(--c2), transparent 60%), #0a0a0a;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .project__glyph {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 9vw, 7rem);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    mix-blend-mode: overlay;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .project:hover .project__glyph {
+    transform: scale(1.15) rotate(-6deg);
+  }
+
+  .project__meta {
+    padding: 0 0.5rem 0.5rem;
+  }
+
+  .project__title {
+    margin-block: 0.4rem 0.2rem;
+    font-size: var(--fs-h3);
+  }
+
+  .project__role {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  // Tüm kartı kaplayan görünmez buton: tek tıklama alanı.
+  .project__toggle {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  .project__detail {
+    display: none;
+    gap: 1rem;
+    padding: 0 0.5rem 0.5rem;
+  }
+
+  .project__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    li {
+      padding: 0.2rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .project__actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .project__link,
+  .project__close {
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--fg);
+  }
+
+  .project__link {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  // Açık durum: kart ekranın ortasında panele dönüşür (Flip bu iki durum arasında animasyon yapar).
+  .project:global(.is-open) .project__card {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    z-index: 120;
+    width: min(92vw, 52rem);
+    max-height: 88svh;
+    overflow-y: auto;
+    transform: translate(-50%, -50%);
+
+    @include md-up {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .project:global(.is-open) {
+    .project__toggle {
+      display: none;
+    }
+
+    .project__detail {
+      display: grid;
+
+      @include md-up {
+        grid-column: 2;
+      }
+    }
+
+    .project__meta {
+      @include md-up {
+        grid-column: 2;
+        grid-row: 1;
+        padding-top: 0.5rem;
+      }
+    }
+
+    .project__visual {
+      @include md-up {
+        grid-row: 1 / span 2;
+      }
+    }
+  }
+
+  .projects__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(5, 5, 8, 0.7);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+
+    &:global(.is-visible) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+type Props = { index: string; text: string; id?: string };
+const { index, text, id } = Astro.props;
+---
+
+<header class="section-title">
+  <span class="section-title__index eyebrow">{index}</span>
+  <h2 class="section-title__text" id={id} data-anim="split">
+    {text}
+  </h2>
+</header>
+
+<style lang="scss">
+  .section-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .section-title__index {
+    padding-top: 0.6em;
+  }
+
+  .section-title__text {
+    font-size: var(--fs-h2);
+  }
+</style>

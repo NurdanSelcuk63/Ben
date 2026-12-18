@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & { variant?: 'solid' | 'ghost' };
+const { variant = 'solid', class: className, ...rest } = Astro.props;
+---
+
+<a class:list={['btn', `btn--${variant}`, className]} data-magnetic {...rest}>
+  <span class="btn__label">
+    <slot />
+  </span>
+</a>
+
+<style lang="scss">
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    border: 1px solid var(--fg);
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .btn--solid {
+    background: var(--fg);
+    color: var(--bg);
+
+    &:hover {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: var(--bg);
+    }
+  }
+
+  .btn--ghost:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+</style>

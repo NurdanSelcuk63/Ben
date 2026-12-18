@@ -1,0 +1,51 @@
+// Tasarım token'ları. Renk temaları bölüm geçişlerinde değişir (siyah → kırmızı → beyaz).
+$themes: (
+  'dark': (
+    bg: #0a0a0a,
+    fg: #f5f5f5,
+    muted: #8c8c8c,
+    line: rgba(245, 245, 245, 0.14),
+    accent: #e10600,
+    accent-2: #ff2d2d,
+    surface: #151515,
+  ),
+  'red': (
+    bg: #d90404,
+    fg: #0a0a0a,
+    muted: #3d0000,
+    line: rgba(10, 10, 10, 0.22),
+    accent: #0a0a0a,
+    accent-2: #f5f5f5,
+    surface: #c00000,
+  ),
+  'light': (
+    bg: #f5f5f5,
+    fg: #0a0a0a,
+    muted: #6b6b6b,
+    line: rgba(10, 10, 10, 0.12),
+    accent: #e10600,
+    accent-2: #e10600,
+    surface: #ffffff,
+  ),
+);
+
+$bp-md: 768px;
+$bp-lg: 1100px;
+
+@mixin theme-vars($map) {
+  @each $key, $value in $map {
+    --#{$key}: #{$value};
+  }
+}
+
+@mixin md-up {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin lg-up {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}

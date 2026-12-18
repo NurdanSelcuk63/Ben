@@ -1,0 +1,184 @@
+---
+import { awards } from '@/data/awards';
+
+/**
+ * Kaydırdıkça içinden geçilen 3D yazı tüneli (saf CSS 3D + GSAP, WebGL yok).
+ * Karolardaki yazılar ödüllerden gelir; her duvar diziye farklı yerden başlar.
+ */
+const walls = [
+  { side: 'left', tiles: 20, offset: 0 },
+  { side: 'right', tiles: 20, offset: 1 },
+  { side: 'top', tiles: 30, offset: 2 },
+  { side: 'bottom', tiles: 30, offset: 1 },
+] as const;
+
+const pick = (i: number) => {
+  const index = i % awards.length;
+  return { award: awards[index], badge: String(index + 1).padStart(2, '0') };
+};
+---
+
+<section class="tunnel" data-theme="red" data-tunnel aria-labelledby="tunnel-title">
+  <h2 class="visually-hidden" id="tunnel-title">
+    Ödüller
+  </h2>
+
+  <div class="tunnel__viewport" aria-hidden="true">
+    <div class="tunnel__cam" data-tunnel-cam>
+      <div class="tunnel__box" data-tunnel-box>
+        {walls.map((wall) => (
+          <div class={`tunnel__wall tunnel__wall--${wall.side}`}>
+            {Array.from({ length: wall.tiles }, (_, i) => {
+              const { award, badge } = pick(i + wall.offset);
+              return (
+                <div class="tunnel__tile">
+                  <span class="tunnel__text">{award?.title}</span>
+                  <span class="tunnel__badge">'{badge}</span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+        <div class="tunnel__end">
+          <span class="tunnel__end-title">Ödüller</span>
+          <span class="tunnel__badge">'{String(awards.length).padStart(2, '0')}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .tunnel {
+    --depth: 4000px;
+    --step: calc(var(--depth) / 10);
+
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+    color: var(--fg);
+  }
+
+  .tunnel__viewport {
+    position: absolute;
+    inset: 0;
+    perspective: 520px;
+  }
+
+  .tunnel__cam,
+  .tunnel__box {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .tunnel__box {
+    will-change: transform;
+  }
+
+  // Her duvar z=0'dan z=-depth'e uzanır ve yüzü tünelin içine bakar.
+  .tunnel__wall {
+    position: absolute;
+    display: grid;
+    backface-visibility: hidden;
+  }
+
+  .tunnel__wall--left,
+  .tunnel__wall--right {
+    top: 0;
+    width: var(--depth);
+    height: 100%;
+    grid-template-rows: repeat(2, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: var(--step);
+  }
+
+  .tunnel__wall--left {
+    left: 0;
+    transform-origin: 0 50%;
+    transform: rotateY(90deg);
+  }
+
+  .tunnel__wall--right {
+    left: calc(100% - var(--depth));
+    transform-origin: 100% 50%;
+    transform: rotateY(-90deg);
+  }
+
+  .tunnel__wall--top,
+  .tunnel__wall--bottom {
+    left: 0;
+    width: 100%;
+    height: var(--depth);
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: var(--step);
+  }
+
+  .tunnel__wall--top {
+    top: 0;
+    transform-origin: 50% 0;
+    transform: rotateX(-90deg);
+  }
+
+  .tunnel__wall--bottom {
+    top: calc(100% - var(--depth));
+    transform-origin: 50% 100%;
+    transform: rotateX(90deg);
+  }
+
+  .tunnel__tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 2.25rem;
+    border: 1.5px solid var(--fg);
+    margin: -0.75px;
+    overflow: hidden;
+  }
+
+  .tunnel__text {
+    font-family: var(--font-display);
+    font-size: 4.2rem;
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+
+  .tunnel__badge {
+    align-self: flex-start;
+    padding: 0.1em 0.45em 0.05em;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  // Tünelin sonundaki duvar.
+  .tunnel__end {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 2rem;
+    border: 1.5px solid var(--fg);
+    transform: translateZ(calc(var(--depth) * -1));
+  }
+
+  .tunnel__end-title {
+    font-family: var(--font-display);
+    font-size: 22vw;
+    font-weight: 600;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+  }
+
+  .tunnel__end .tunnel__badge {
+    font-size: 8vw;
+  }
+</style>

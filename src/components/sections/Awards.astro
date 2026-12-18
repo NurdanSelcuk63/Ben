@@ -1,0 +1,157 @@
+---
+import { awards, certificates } from '@/data/awards';
+import { experience } from '@/data/experience';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+
+// Sayaçlar veriden türetilir; elle sayı yazılmaz.
+const stats = [
+  { value: awards.length, label: 'Ödül & görev' },
+  { value: experience.length, label: 'Deneyim durağı' },
+  { value: certificates.length, label: 'Sertifika' },
+];
+---
+
+<section class="awards section" id="oduller" data-theme="light" aria-labelledby="awards-title">
+  <div class="container">
+    <SectionTitle index="06" text="Ödüller" id="awards-title" />
+
+    <div class="awards__grid">
+      <div class="awards__content">
+        <ul class="awards__list">
+          {awards.map((award, i) => (
+            <li class="award" data-anim="fade-up">
+              <span class="award__badge" aria-hidden="true">
+                '{String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="award__title">{award.title}</h3>
+                <p class="award__detail">{award.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <dl class="awards__stats">
+          {stats.map((s) => (
+            <div class="stat">
+              <dt class="stat__label">{s.label}</dt>
+              <dd class="stat__value" data-count={s.value}>
+                {s.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 class="awards__subtitle eyebrow">Sertifikalar</h3>
+        <ul class="awards__certs">
+          {certificates.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../../styles/tokens' as *;
+
+  .awards__grid {
+    display: grid;
+  }
+
+  .awards__content {
+    display: grid;
+    gap: 0 clamp(3rem, 6vw, 6rem);
+
+    @include lg-up {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  .awards__list {
+    @include lg-up {
+      grid-row: span 3;
+    }
+  }
+
+  .awards__list {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  .award {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .award__badge {
+    flex-shrink: 0;
+    padding: 0.15em 0.5em 0.1em;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .award__title {
+    font-size: var(--fs-h3);
+  }
+
+  .award__detail {
+    color: var(--muted);
+  }
+
+  .awards__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-block: 2.5rem;
+
+    @include lg-up {
+      margin-top: 0;
+    }
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .stat__value {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat__label {
+    font-size: var(--fs-small);
+  }
+
+  .awards__subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .awards__certs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    li {
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--fg);
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+  }
+</style>

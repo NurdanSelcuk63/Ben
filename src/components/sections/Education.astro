@@ -1,0 +1,119 @@
+---
+import { education } from '@/data/education';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+---
+
+<section class="education section" id="egitim" data-theme="light" aria-labelledby="education-title">
+  <div class="container">
+    <SectionTitle index="03" text="Eğitim" id="education-title" />
+
+    <ul class="education__list">
+      {education.map((item) => (
+        <li class="edu-card" data-anim="card-3d">
+          <button class="edu-card__flipper" type="button" data-flip-card aria-pressed="false">
+            <span class="edu-card__face edu-card__face--front">
+              <span class="eyebrow">{item.period}</span>
+              <span class="edu-card__school">{item.school}</span>
+              <span class="edu-card__program">{item.program}</span>
+              <span class="edu-card__hint" aria-hidden="true">
+                Çevir ↻
+              </span>
+            </span>
+            <span class="edu-card__face edu-card__face--back">
+              <span class="eyebrow">Öne çıkanlar</span>
+              <span class="edu-card__details">
+                {item.details.map((d) => (
+                  <span>— {d}</span>
+                ))}
+              </span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../../styles/tokens' as *;
+
+  .education__list {
+    display: grid;
+    gap: 1.5rem;
+    perspective: 1400px;
+
+    @include md-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .edu-card__flipper {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 20rem;
+    text-align: left;
+    transform-style: preserve-3d;
+    transition: transform 0.9s var(--ease-out);
+
+    &[aria-pressed='true'] {
+      transform: rotateY(180deg);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        transform: rotateY(180deg);
+      }
+    }
+  }
+
+  .edu-card__face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--radius);
+    backface-visibility: hidden;
+  }
+
+  .edu-card__face--front {
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .edu-card__face--back {
+    background: var(--accent);
+    color: #f5f5f5;
+    transform: rotateY(180deg);
+
+    .eyebrow {
+      color: inherit;
+    }
+  }
+
+  .edu-card__school {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .edu-card__program {
+    color: var(--muted);
+  }
+
+  .edu-card__hint {
+    font-size: var(--fs-small);
+    color: var(--accent);
+  }
+
+  .edu-card__details {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+  }
+</style>

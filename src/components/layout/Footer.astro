@@ -1,0 +1,25 @@
+---
+import { profile } from '@/data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer container">
+  <p>
+    © {year} {profile.firstName} {profile.lastName}
+  </p>
+  <p class="footer__stack">Astro · GSAP · Three.js ile elle kodlandı</p>
+  <p class="footer__hint">İpucu: ↑↑↓↓←→←→BA</p>
+</footer>
+
+<style lang="scss">
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem;
+    font-size: var(--fs-small);
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+</style>

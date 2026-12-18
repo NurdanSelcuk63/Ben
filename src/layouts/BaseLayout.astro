@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '@/styles/global.scss';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Preloader from '@/components/layout/Preloader.astro';
+import Cursor from '@/components/layout/Cursor.astro';
+import Robot from '@/components/layout/Robot.astro';
+import { profile } from '@/data/profile';
+
+const title = `${profile.firstName} ${profile.lastName} — ${profile.title}`;
+const description = profile.summary;
+const ogImage = new URL('/og-image.jpg', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/images/intro-logo.webp" fetchpriority="high" />
+    <link rel="canonical" href={Astro.site} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      // İlk boyamadan önce: JS var mı, hareket azaltılmış mı?
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduced');
+      }
+    </script>
+  </head>
+  <body data-theme="dark">
+    <a class="skip-link" href="#main">
+      İçeriğe geç
+    </a>
+    <Preloader />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <Cursor />
+    <Robot />
+    <div class="grain" aria-hidden="true"></div>
+
+    <script>
+      import '@/scripts/app';
+    </script>
+  </body>
+</html>

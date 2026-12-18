@@ -1,0 +1,208 @@
+---
+import { experience } from '@/data/experience';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+
+const filters = [
+  { id: 'all', label: 'Tümü' },
+  { id: 'software', label: 'Yazılım' },
+  { id: 'teaching', label: 'Eğitim' },
+] as const;
+---
+
+<section class="journey section" id="yolculuk" data-theme="dark" aria-labelledby="journey-title">
+  <div class="container journey__head">
+    <SectionTitle index="02" text="Yolculuk" id="journey-title" />
+    <div class="journey__filters" role="group" aria-label="Deneyimleri filtrele">
+      {filters.map((f) => (
+        <button
+          class="journey__filter"
+          type="button"
+          data-filter={f.id}
+          aria-pressed={f.id === 'all' ? 'true' : 'false'}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="journey__viewport" data-journey>
+    <ol class="journey__track" data-journey-track>
+      {experience.map((item, i) => (
+        <li
+          class:list={['exp-card', { 'exp-card--current': item.current }]}
+          data-track={item.track}
+        >
+          <div class="exp-card__inner" data-anim="skew">
+            <span class="exp-card__index">{String(i + 1).padStart(2, '0')}</span>
+            <span class="exp-card__period eyebrow">{item.period}</span>
+            <h3 class="exp-card__role">{item.role}</h3>
+            <p class="exp-card__company">{item.company}</p>
+            <p class="exp-card__summary">{item.summary}</p>
+            <ul class="exp-card__tags">
+              {item.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="container">
+    <div class="journey__progress" aria-hidden="true">
+      <span data-journey-progress></span>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../../styles/tokens' as *;
+
+  .journey {
+    overflow: hidden;
+
+    @include md-up {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100svh;
+      padding-block: calc(var(--header-h) + 1rem) 2rem;
+    }
+  }
+
+  .journey__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+
+    :global(.section-title) {
+      margin-bottom: 2rem;
+    }
+  }
+
+  .journey__filters {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+    padding: 0.3rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .journey__filter {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+
+    &[aria-pressed='true'] {
+      background: var(--fg);
+      color: var(--bg);
+    }
+  }
+
+  .journey__track {
+    display: grid;
+    gap: 1rem;
+    padding-inline: var(--gutter);
+
+    @include md-up {
+      display: flex;
+      width: max-content;
+      gap: 1.5rem;
+    }
+  }
+
+  .exp-card {
+    &[hidden] {
+      display: none;
+    }
+
+    @include md-up {
+      width: clamp(20rem, 32vw, 28rem);
+    }
+  }
+
+  .exp-card__inner {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    height: 100%;
+    min-height: 24rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .exp-card--current .exp-card__inner {
+    border-color: var(--accent);
+  }
+
+  .exp-card__index {
+    position: absolute;
+    right: 1rem;
+    bottom: -1.5rem;
+    font-family: var(--font-display);
+    font-size: 9rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--line);
+  }
+
+  .exp-card__role {
+    margin-top: 2rem;
+    font-size: var(--fs-h3);
+  }
+
+  .exp-card__company {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .exp-card__summary {
+    color: var(--muted);
+  }
+
+  .exp-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1rem;
+
+    li {
+      padding: 0.2rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .journey__progress {
+    display: none;
+    height: 2px;
+    margin-top: 2rem;
+    background: var(--line);
+
+    span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    @include md-up {
+      display: block;
+    }
+  }
+</style>

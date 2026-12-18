@@ -1,0 +1,137 @@
+---
+import { skills } from '@/data/skills';
+import SectionTitle from '@/components/ui/SectionTitle.astro';
+
+/** Sonsuz şerit hissi için her grup 4 kez yazılır; ilk kopya dışındakiler ekran okuyuculardan gizli. */
+const COPIES = 4;
+---
+
+<section class="skills section" id="yetenekler" data-theme="red" aria-labelledby="skills-title">
+  <div class="container">
+    <SectionTitle index="04" text="Yetenekler" id="skills-title" />
+  </div>
+
+  <ul class="bands">
+    {skills.map((group, g) => (
+      <li class:list={['band', { 'band--outline': g % 2 === 1 }]}>
+        <h3 class="band__label">
+          <span class="band__index">{String(g + 1).padStart(2, '0')}</span>
+          {group.label}
+        </h3>
+        <div class="band__track" data-band={g % 2 === 0 ? 'left' : 'right'}>
+          {Array.from({ length: COPIES }, (_, copy) => (
+            <ul class="band__group" aria-hidden={copy > 0 ? 'true' : undefined}>
+              {group.items.map((item) => (
+                <li class="band__item">
+                  <span class="band__word">{item}</span>
+                  <span class="band__sep" aria-hidden="true">
+                    ✱
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style lang="scss">
+  @use '../../styles/tokens' as *;
+
+  .bands {
+    border-top: 1.5px solid var(--fg);
+  }
+
+  .band {
+    position: relative;
+    border-bottom: 1.5px solid var(--fg);
+    overflow: hidden;
+  }
+
+  .band__label {
+    position: absolute;
+    top: 0.75rem;
+    left: var(--gutter);
+    z-index: 1;
+    display: flex;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .band__index {
+    padding: 0.15em 0.5em;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .band__track {
+    display: flex;
+    width: max-content;
+    padding-block: 2.6rem 1.4rem;
+    will-change: transform;
+  }
+
+  .band__group {
+    display: flex;
+  }
+
+  .band__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .band__word {
+    padding: 0.05em 0.25em 0.1em;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 9vw, 8.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    transition:
+      background-color 0.35s var(--ease-out),
+      color 0.35s var(--ease-out);
+
+    &:hover {
+      background: var(--fg);
+      color: var(--bg);
+      -webkit-text-stroke: 0;
+    }
+  }
+
+  .band--outline .band__word:not(:hover) {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--fg);
+  }
+
+  .band__sep {
+    margin-inline: 0.2em;
+    font-size: clamp(1.6rem, 4vw, 3.5rem);
+  }
+
+  // Hareket yokken (JS kapalı / reduced-motion) şerit yerine sarılan liste: hiçbir yetenek gizlenmez.
+  :global(html:not(.motion)) {
+    .band__track {
+      width: auto;
+      flex-wrap: wrap;
+      padding-inline: var(--gutter);
+    }
+
+    .band__group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .band__group {
+      flex-wrap: wrap;
+    }
+  }
+</style>
